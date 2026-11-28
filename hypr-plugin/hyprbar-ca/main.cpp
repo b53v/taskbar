@@ -14,11 +14,12 @@
 #include <hyprland/src/desktop/view/Popup.hpp>
 #include <hyprland/src/desktop/view/View.hpp>
 #include <hyprland/src/desktop/view/WLSurface.hpp>
-#include <hyprland/src/desktop/view/Window.hpp>
+#include <hyprland/src/desktop/view/window/Window.hpp>
 #include <hyprland/src/helpers/math/Math.hpp>
 #include <hyprland/src/managers/input/InputManager.hpp>
 #include <hyprland/src/output/Monitor.hpp>
 #include <hyprland/src/plugins/PluginAPI.hpp>
+#include <hyprland/src/render/Context.hpp>
 #include <hyprland/src/render/OpenGL.hpp>
 #include <hyprland/src/render/Renderer.hpp>
 #include <hyprland/src/render/gl/GLFramebuffer.hpp>
@@ -222,8 +223,11 @@ void main() {
     float bevel    = smoothstep(0.18, 1.0, edgeFactor);
     float rimCurve = bevel * bevel;
 
-    vec2 uvMin = 0.5 * u_texelSize;
-    vec2 uvMax = 1.0 - uvMin;
+    vec2 texMin = 0.5 * u_texelSize;
+    vec2 texMax = 1.0 - texMin;
+    vec2 boxPad = 1.5 * u_texelSize;
+    vec2 uvMin  = clamp(u_boxMinUV + boxPad, texMin, texMax);
+    vec2 uvMax  = clamp(u_boxMinUV + u_boxSizeUV - boxPad, uvMin, texMax);
 
     // 1. Convex thick-glass lens refraction (continuous dome magnification + curved perimeter bend).
     float domeWarp  = edgeFactor * (1.0 - 0.35 * edgeFactor * edgeFactor) * (effDome * 3.0);
@@ -239,11 +243,17 @@ void main() {
     vec3 base         = centerSample.rgb;
 
     // Crisp 5-tap optical spectral split (R shifted +, G centered, B shifted -).
-    // Channel weights sum strictly to 1.0 -> exact zero tint on uniform areas.
-    vec3 sR2 = texture(u_tex, clamp(refractUV + dispUV * 1.00, uvMin, uvMax)).rgb;
-    vec3 sR1 = texture(u_tex, clamp(refractUV + dispUV * 0.50, uvMin, uvMax)).rgb;
-    vec3 sB1 = texture(u_tex, clamp(refractUV - dispUV * 0.50, uvMin, uvMax)).rgb;
-    vec3 sB2 = texture(u_tex, clamp(refractUV - dispUV * 1.00, uvMin, uvMax)).rgb;
+    // Clamp strictly to valid blurredBG box and guard alpha so Hyprland 0.57's
+    // box-scoped blurredBG never bleeds cleared black borders into yellow/cyan fringes.
+    vec4 tR2 = texture(u_tex, clamp(refractUV + dispUV * 1.00, uvMin, uvMax));
+    vec4 tR1 = texture(u_tex, clamp(refractUV + dispUV * 0.50, uvMin, uvMax));
+    vec4 tB1 = texture(u_tex, clamp(refractUV - dispUV * 0.50, uvMin, uvMax));
+    vec4 tB2 = texture(u_tex, clamp(refractUV - dispUV * 1.00, uvMin, uvMax));
+
+    vec3 sR2 = mix(base, tR2.rgb, step(0.5, tR2.a));
+    vec3 sR1 = mix(base, tR1.rgb, step(0.5, tR1.a));
+    vec3 sB1 = mix(base, tB1.rgb, step(0.5, tB1.a));
+    vec3 sB2 = mix(base, tB2.rgb, step(0.5, tB2.a));
 
     float rChan = sR2.r * 0.68 + sR1.r * 0.27 + base.r * 0.05;
     float gChan = sR1.g * 0.12 + base.g * 0.76 + sB1.g * 0.12;
@@ -302,6 +312,7 @@ void main() {
 
     using origRenderTexWithBlur_t = void (*)(
         Render::GL::CHyprOpenGLImpl*,
+        Render::CRenderContext&,
         SP<Render::ITexture>,
         const CBox&,
         const Render::GL::CHyprOpenGLImpl::STextureRenderData&
@@ -573,6 +584,7 @@ void main() {
 
     void hkRenderTextureWithBlurInternal(
         Render::GL::CHyprOpenGLImpl*                           thisptr,
+        Render::CRenderContext&                                ctx,
         SP<Render::ITexture>                                   tex,
         const CBox&                                            box,
         const Render::GL::CHyprOpenGLImpl::STextureRenderData& data
@@ -582,7 +594,7 @@ void main() {
             return;
 
         if (g_inHook || g_program == 0 || g_vao == 0 || !g_cfgEnabled || !g_cfgEnabled->value()) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
@@ -638,12 +650,12 @@ void main() {
         }
 
         if (!matched) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
         if (!data.blurredBG || !data.blurredBG->ok() || data.blurredBG->m_texID == 0 || data.blurredBG->m_type == Render::TEXTURE_EXTERNAL) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
@@ -662,26 +674,26 @@ void main() {
 
         if ((strength <= 0.0001f && edgeBoost <= 0.0001f && refract <= 0.0001f && rimPrism <= 0.0001f && dome <= 0.0001f) ||
             (isWindow && windowCoreScale <= 0.0001f && windowBevelScale <= 0.0001f)) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
         if (!g_pHyprRenderer) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
-        auto pMonitor = g_pHyprRenderer->m_renderData.pMonitor.lock();
+        auto pMonitor = ctx.m_data.pMonitor.lock();
         if (!pMonitor || pMonitor->m_pixelSize.x <= 0.0 || pMonitor->m_pixelSize.y <= 0.0 ||
             pMonitor->m_transformedSize.x <= 0.0 || pMonitor->m_transformedSize.y <= 0.0) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
         const int fbW = static_cast<int>(std::lround(data.blurredBG->m_size.x));
         const int fbH = static_cast<int>(std::lround(data.blurredBG->m_size.y));
         if (fbW <= 0 || fbH <= 0) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
@@ -703,7 +715,7 @@ void main() {
         const double bh = transformedBox.height * scaleY;
 
         if (bw <= 0.5 || bh <= 0.5) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
@@ -715,7 +727,7 @@ void main() {
         const int sh = ey - sy;
 
         if (sw <= 0 || sh <= 0) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
@@ -729,8 +741,8 @@ void main() {
         std::vector<ScissorRect> scissorRects;
         const bool               canUseDamage =
             pMonitor->m_transform == WL_OUTPUT_TRANSFORM_NORMAL &&
-            g_pHyprRenderer->m_renderData.renderModif.modifs.empty() &&
-            g_pHyprRenderer->m_renderData.clipBox.empty() &&
+            ctx.m_data.renderModif.modifs.empty() &&
+            ctx.m_data.clipBox.empty() &&
             data.clipRegion.empty() &&
             data.damage &&
             !data.damage->empty();
@@ -763,7 +775,7 @@ void main() {
             });
 
             if (scissorRects.empty()) {
-                orig(thisptr, tex, box, data);
+                orig(thisptr, ctx, tex, box, data);
                 return;
             }
 
@@ -825,13 +837,13 @@ void main() {
         Hyprutils::Utils::CScopeGuard reentryGuard([&]() { g_inHook = false; });
 
         if (!ensureCAFramebuffer(fbW, fbH, data.blurredBG->m_drmFormat)) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
         auto* glFB = dynamic_cast<Render::GL::CGLFramebuffer*>(g_caFB.get());
         if (!glFB || glFB->getFBID() == 0) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
@@ -1016,7 +1028,7 @@ void main() {
 
         auto caTex = g_caFB->getTexture();
         if (!caTex || !caTex->ok()) {
-            orig(thisptr, tex, box, data);
+            orig(thisptr, ctx, tex, box, data);
             return;
         }
 
@@ -1027,7 +1039,7 @@ void main() {
 
         auto modData      = data;
         modData.blurredBG = caTex;
-        orig(thisptr, tex, box, modData);
+        orig(thisptr, ctx, tex, box, modData);
     }
 
 } // namespace
