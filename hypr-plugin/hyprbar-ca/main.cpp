@@ -220,8 +220,9 @@ void main() {
     float rimFactor    = mix(1.0, u_rimPrismScale,  coreMix);
 
     float zDome    = sqrt(max(1.0 - edgeFactor * edgeFactor, 0.0));
-    float bevel    = smoothstep(0.18, 1.0, edgeFactor);
-    float rimCurve = bevel * bevel;
+    float eSmooth  = smoothstep(0.0, 1.0, edgeFactor);
+    float bevel    = eSmooth * eSmooth;
+    float rimCurve = bevel * eSmooth;
 
     vec2 texMin = 0.5 * u_texelSize;
     vec2 texMax = 1.0 - texMin;
@@ -229,8 +230,8 @@ void main() {
     vec2 uvMin  = clamp(u_boxMinUV + boxPad, texMin, texMax);
     vec2 uvMax  = clamp(u_boxMinUV + u_boxSizeUV - boxPad, uvMin, texMax);
 
-    // 1. Convex thick-glass lens refraction (continuous dome magnification + curved perimeter bend).
-    float domeWarp  = edgeFactor * (1.0 - 0.35 * edgeFactor * edgeFactor) * (effDome * 3.0);
+    // 1. Convex thick-glass lens refraction (C1-smooth dome magnification + curved perimeter bend, zero bevel seam).
+    float domeWarp  = eSmooth * (1.0 - 0.35 * eSmooth * eSmooth) * (effDome * 3.0);
     vec2  refractUV = clamp(v_uv - lensNormal * (rimCurve * effRefract + domeWarp) * u_texelSize, uvMin, uvMax);
 
     // 2. Whole-glass continuous optical chromatic dispersion (R/G/B distinct refraction indices).
@@ -243,12 +244,19 @@ void main() {
     vec3 base         = centerSample.rgb;
 
     // Crisp 5-tap optical spectral split (R shifted +, G centered, B shifted -).
-    // Clamp strictly to valid blurredBG box and guard alpha so Hyprland 0.57's
-    // box-scoped blurredBG never bleeds cleared black borders into yellow/cyan fringes.
-    vec4 tR2 = texture(u_tex, clamp(refractUV + dispUV * 1.00, uvMin, uvMax));
-    vec4 tR1 = texture(u_tex, clamp(refractUV + dispUV * 0.50, uvMin, uvMax));
-    vec4 tB1 = texture(u_tex, clamp(refractUV - dispUV * 0.50, uvMin, uvMax));
-    vec4 tB2 = texture(u_tex, clamp(refractUV - dispUV * 1.00, uvMin, uvMax));
+    // Clamp strictly inside the valid blurredBG box; on thin horizontal bars, inset the
+    // vertical dispersion bounds so +dy never reaches down into the Kawase blur bleed of
+    // dark windows below the bar (which would drop R relative to B and create a cyan band).
+    float barVInset = (u_boxSizePx.y < 64.0) ? min(7.0, u_boxSizePx.y * 0.22) : 0.0;
+    vec2  dispMin   = clamp(vec2(uvMin.x, u_boxMinUV.y + (1.5 + barVInset) * u_texelSize.y), uvMin, uvMax);
+    vec2  dispMax   = clamp(vec2(uvMax.x, u_boxMinUV.y + u_boxSizeUV.y - (1.5 + barVInset) * u_texelSize.y), dispMin, uvMax);
+    vec2  maxSym    = max(min(refractUV - dispMin, dispMax - refractUV), vec2(0.0));
+    vec2  symDisp   = vec2(dispUV.x, clamp(dispUV.y, -maxSym.y, maxSym.y));
+
+    vec4 tR2 = texture(u_tex, clamp(refractUV + symDisp * 1.00, uvMin, uvMax));
+    vec4 tR1 = texture(u_tex, clamp(refractUV + symDisp * 0.50, uvMin, uvMax));
+    vec4 tB1 = texture(u_tex, clamp(refractUV - symDisp * 0.50, uvMin, uvMax));
+    vec4 tB2 = texture(u_tex, clamp(refractUV - symDisp * 1.00, uvMin, uvMax));
 
     vec3 sR2 = mix(base, tR2.rgb, step(0.5, tR2.a));
     vec3 sR1 = mix(base, tR1.rgb, step(0.5, tR1.a));
@@ -290,20 +298,16 @@ void main() {
     float lightEnergy = 0.28 + 0.72 * sqrt(clamp(lum, 0.0, 1.0));
     color += (bodyPrism * (0.34 * bodyFactor) + rimColor * ((fresnel * fresnel) * 0.85 * rimFactor)) * u_rimPrism * lightEnergy;
 
-    // 4. Subtle 3D convex dome volume (soft upper specular crest, gentle belly depth,
-    //    lower internal caustic bounce, and tactile grazing edge tuck).
+    // 4. Subtle 3D convex dome volume (seamless upper specular crest & soft lower internal caustic,
+    //    no dark belly trough or outer tuck seam between the bevel and interior).
     if (effDome > 0.0001) {
-        float upperSpec    = exp(-pow((lensNormal.y + 0.52) / 0.34, 2.0)) * (0.55 + 0.45 * zDome) * domeMask;
-        float bellyShade   = exp(-pow((lensNormal.y - 0.36) / 0.38, 2.0)) * (0.45 + 0.55 * zDome) * domeMask;
-        float lowerCaustic = smoothstep(0.50, 0.92, lensNormal.y) * (1.0 - smoothstep(0.92, 1.0, edgeFactor));
-        float capRim       = smoothstep(0.55, 0.90, abs(lensNormal.x)) * (1.0 - smoothstep(0.90, 1.0, edgeFactor)) * 0.45;
-        float outerTuck    = smoothstep(0.86, 1.00, edgeFactor);
+        float upperSpec    = exp(-pow((lensNormal.y + 0.55) / 0.38, 2.0)) * (0.50 + 0.50 * zDome) * domeMask;
+        float lowerCaustic = smoothstep(0.35, 0.95, lensNormal.y) * domeMask;
+        float capRim       = smoothstep(0.45, 0.95, abs(lensNormal.x)) * domeMask * 0.40;
 
         float domeEnergy = 0.55 + 0.45 * lum;
-        color += vec3(0.96, 0.99, 1.00) * (upperSpec * 0.085 * effDome * domeEnergy);
-        color -= vec3(0.060) * (bellyShade * effDome * domeEnergy);
-        color += (vec3(1.00, 0.97, 0.94) * 0.070 + warmPrism * 0.040) * ((lowerCaustic + capRim) * effDome * lightEnergy);
-        color -= vec3(0.050) * (outerTuck * effDome);
+        color += vec3(0.96, 0.99, 1.00) * (upperSpec * 0.075 * effDome * domeEnergy);
+        color += (vec3(1.00, 0.97, 0.94) * 0.055 + warmPrism * 0.030) * ((lowerCaustic + capRim) * effDome * lightEnergy);
     }
 
     fragColor = vec4(clamp(color, 0.0, 1.0), centerSample.a);
@@ -807,10 +811,10 @@ void main() {
         const float bodyPrismScale = isWindow ? windowCoreScale : 1.0f;
         const float rimPrismScale  = isWindow ? windowBevelScale : 1.0f;
 
-        // Alpha-mask SDF mode for multi-card notifications, oversized fullscreen logout-menu, and matched window popups.
+        // Alpha-mask SDF mode for multi-card notifications, oversized fullscreen popups (rofi, logout-menu), and matched window popups.
         const bool wantsMask = isWindowPopup || (ls && (
             ls->m_namespace == "notifications" ||
-            (ls->m_namespace == "logout-menu" &&
+            (ls->m_namespace != kBarNamespace &&
              bw > 0.75 * static_cast<double>(fbW) &&
              bh > 0.75 * static_cast<double>(fbH))
         ));
@@ -1241,7 +1245,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
         "hyprbar-ca",
         "Whole-glass optical chromatic aberration & 3D convex dome for status bar, Liquid Glass popups, Fcitx5 IM popups, and tagged windows",
         "ca-dev",
-        "3.1.0",
+        "3.2.0",
     };
 }
 

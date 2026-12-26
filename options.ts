@@ -12,6 +12,7 @@ const options = initializeConfig(
     ),
     "bar.position": defineOption("top"), // "top", "bottom"
     "bar.style": defineOption("expanded"), // "floating" or "expanded"
+    "bar.auto-hide": defineOption(false), // persistent by default; set true for smart auto-hide
     // "auto": Matugen light/dark ink; "dynamic": white ink + dark halo for
     // video/scene backdrops whose frames change under the bar.
     "bar.ink": defineOption("auto"),

@@ -418,3 +418,18 @@ $barOpticalEdge: math.round($barPillRadius * (1 - math.$pi * 0.25));
   }
   border-radius: 0;
 }
+
+/* Invisible top-edge hover trigger strip for smart auto-hide bar */
+.bar-hotspot {
+  background: rgba(0, 0, 0, 0.004);
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  min-height: 3px;
+
+  .bar-hotspot-hit {
+    min-height: 3px;
+    background: transparent;
+  }
+}

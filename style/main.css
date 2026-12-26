@@ -25,14 +25,14 @@
 * {
   all: unset;
   font-family: "JetBrainsMono Nerd Font", sans-serif;
-  color: rgb(241, 222, 221);
+  color: rgb(24, 28, 31);
 }
 
 /* variables & mixins */
 /* general styles */
 tooltip.background,
 tooltip > box {
-  background-color: rgb(26, 17, 16);
+  background-color: rgb(246, 250, 254);
   border-radius: 8px;
   box-shadow: none;
 }
@@ -43,14 +43,14 @@ tooltip > box label {
 
 /* scales */
 scale trough {
-  background-color: rgba(66, 55, 54, 0.6);
+  background-color: rgba(246, 250, 254, 0.6);
   border-radius: 0.5rem;
   min-width: calc(0.5rem * 10);
   padding: 0 calc(0.5rem / 2);
 }
 scale highlight,
 scale progress {
-  background: rgba(241, 222, 221, 0.75);
+  background: rgba(24, 28, 31, 0.75);
   border-radius: 0.5rem;
   margin: 0 calc(0px - 0.5rem / 2);
   min-height: 0.5rem;
@@ -62,10 +62,10 @@ popover.background {
 }
 popover.background > contents {
   box-shadow: none;
-  background-color: rgba(66, 55, 54, 0.9);
+  background-color: rgba(246, 250, 254, 0.9);
   border-radius: 8px;
   padding: 0.25rem;
-  border: 1px solid rgba(241, 222, 221, 0.15);
+  border: 1px solid rgba(24, 28, 31, 0.15);
 }
 popover.background modelbutton,
 popover.background row {
@@ -76,18 +76,18 @@ popover.background row {
 }
 popover.background modelbutton:hover,
 popover.background row:hover {
-  background-color: rgba(255, 179, 173, 0.2);
+  background-color: rgba(32, 100, 135, 0.2);
 }
 popover.background modelbutton:selected, popover.background modelbutton:active,
 popover.background row:selected,
 popover.background row:active {
-  background-color: rgba(255, 179, 173, 0.2);
+  background-color: rgba(32, 100, 135, 0.2);
 }
 
 /* buttons */
 .button {
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
-  background: rgba(94, 129, 172, 0.85);
+  background: rgba(94, 129, 172, 0.88);
   border: 1px solid transparent;
   border-radius: 8px;
   padding: 0.4rem;
@@ -95,23 +95,23 @@ popover.background row:active {
   box-shadow: none;
 }
 .button:hover {
-  background: #8fb3e8;
+  background: #5e81ac;
 }
 
 .button-disabled {
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
   box-shadow: none;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   padding: 0.4rem;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .button-disabled:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(0, 0, 0, 0.07);
 }
 .button-disabled:active {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
 }
 
 /* Native video wallpaper window */
@@ -132,8 +132,8 @@ popover.background row:active {
  * We keep the original (almost clear) tint and add only a specular rim,
  * so nothing is masked behind the bar. */
 /* Export rim contrast tokens to Cairo-rendered bar widgets (e.g. Workspaces) */
-@define-color bar_dot_rim rgba(0, 0, 0, 0.5);
-@define-color bar_rim rgba(0, 0, 0, 0.5);
+@define-color bar_dot_rim rgba(255, 255, 255, 0.38);
+@define-color bar_rim rgba(255, 255, 255, 0.55);
 /* general */
 /* Base bar styles */
 .Bar {
@@ -141,17 +141,17 @@ popover.background row:active {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.95rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.97);
-  text-shadow: -0.5px 0 0 rgba(0, 0, 0, 0.5), 0.5px 0 0 rgba(0, 0, 0, 0.5), 0 -0.5px 0 rgba(0, 0, 0, 0.5), 0 0.5px 0 rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.32);
+  color: rgba(20, 21, 26, 0.97);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 1px rgba(0, 0, 0, 0.16);
 }
 .Bar, .Bar label, .Bar image {
   transition: color 400ms ease-in-out, text-shadow 400ms ease-in-out, -gtk-icon-shadow 400ms ease-in-out;
 }
 .Bar label {
-  text-shadow: -0.5px 0 0 rgba(0, 0, 0, 0.5), 0.5px 0 0 rgba(0, 0, 0, 0.5), 0 -0.5px 0 rgba(0, 0, 0, 0.5), 0 0.5px 0 rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.32);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 1px rgba(0, 0, 0, 0.16);
 }
 .Bar image {
-  -gtk-icon-shadow: -0.5px 0 0 rgba(0, 0, 0, 0.5), 0.5px 0 0 rgba(0, 0, 0, 0.5), 0 -0.5px 0 rgba(0, 0, 0, 0.5), 0 0.5px 0 rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.32);
+  -gtk-icon-shadow: 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 1px rgba(0, 0, 0, 0.16);
 }
 .Bar .module {
   margin: 0 0.25rem;
@@ -172,18 +172,18 @@ popover.background row:active {
   /* Shift bottom-heavy Arch triangle up 1px (2px margin-bottom to overcome integer centering)
    * and keep left spacing concentric inside the semicircle endcap. */
   margin: 0 4px 2px 1px;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
 }
 .Bar {
   /* Hyprland Workspaces (Monochrome Black / White / Gray, subpixel Cairo canvas) */
 }
 .Bar .Workspaces {
   margin: 0 4px;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
   /* Keep 0px border/outline bound to rim tokens so GTK invalidates the
    * DrawingArea when contrast mode changes even if $barInk is unchanged. */
-  border: 0 solid rgba(0, 0, 0, 0.5);
-  outline: 0 solid rgba(0, 0, 0, 0.5);
+  border: 0 solid rgba(255, 255, 255, 0.38);
+  outline: 0 solid rgba(255, 255, 255, 0.55);
   transition: color 400ms ease-in-out;
 }
 .Bar {
@@ -208,7 +208,7 @@ popover.background row:active {
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1);
 }
 .Bar .SysTray .tray-item:hover {
-  background-color: rgba(255, 255, 255, 0.09);
+  background-color: rgba(20, 21, 26, 0.09);
 }
 .Bar .SysTray .tray-item image {
   -gtk-icon-size: 1rem;
@@ -223,24 +223,24 @@ popover.background row:active {
   background: transparent;
   box-shadow: none;
   outline: none;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), color 400ms ease-in-out;
 }
 .Bar .SysTray .tray-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.11);
+  background-color: rgba(20, 21, 26, 0.11);
 }
 .Bar .SysTray .tray-toggle:active {
-  background-color: rgba(255, 255, 255, 0.17);
+  background-color: rgba(20, 21, 26, 0.17);
 }
 .Bar .SysTray .tray-toggle.expanded {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgba(20, 21, 26, 0.07);
 }
 .Bar .SysTray .tray-toggle.expanded:hover {
-  background-color: rgba(255, 255, 255, 0.13);
+  background-color: rgba(20, 21, 26, 0.13);
 }
 .Bar .SysTray .tray-toggle image {
   -gtk-icon-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
 }
 .Bar {
   /* Action buttons: Volume, Notifications, SystemInfo, Hardware, Clock */
@@ -256,21 +256,21 @@ popover.background row:active {
   border: none;
   background: transparent;
   transition: background 120ms ease, color 400ms ease-in-out;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
 }
 .Bar .bar-volume:hover,
 .Bar .bar-notifications:hover,
 .Bar .system-menu-toggler:hover,
 .Bar .bar-hw-item:hover,
 .Bar .clock-button:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(20, 21, 26, 0.11);
 }
 .Bar .bar-volume:active,
 .Bar .bar-notifications:active,
 .Bar .system-menu-toggler:active,
 .Bar .bar-hw-item:active,
 .Bar .clock-button:active {
-  background: rgba(255, 255, 255, 0.17);
+  background: rgba(20, 21, 26, 0.17);
 }
 .Bar .bar-volume box,
 .Bar .bar-notifications box,
@@ -286,7 +286,7 @@ popover.background row:active {
 .Bar .bar-hw-item image,
 .Bar .clock-button image {
   -gtk-icon-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
 }
 .Bar .bar-volume label,
 .Bar .bar-notifications label,
@@ -295,7 +295,7 @@ popover.background row:active {
 .Bar .clock-button label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
   font-feature-settings: "tnum" 1;
 }
 .Bar .bar-volume .hw-icon,
@@ -307,7 +307,7 @@ popover.background row:active {
    * so CPU, RAM, and GPU sit evenly on the shared y=21.0 optical axis. */
   font-size: 1.08rem;
   min-width: 1.1rem;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
   margin-right: 2px;
 }
 .Bar .bar-volume.cpu .hw-icon,
@@ -332,7 +332,7 @@ popover.background row:active {
   /* Same numeric size/weight as the volume percentage. */
   font-size: 0.9rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
   font-feature-settings: "tnum" 1;
 }
 .Bar .bar-volume .hw-temp,
@@ -345,7 +345,7 @@ popover.background row:active {
    * primary rhythm. */
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(20, 21, 26, 0.8);
   margin-left: 1px;
   font-feature-settings: "tnum" 1;
 }
@@ -371,16 +371,16 @@ popover.background row:active {
   border-radius: 7px;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
   transition: background 120ms ease, color 400ms ease-in-out;
 }
 .Bar .bar-media-info:hover,
 .Bar .bar-media-btn:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(20, 21, 26, 0.11);
 }
 .Bar .bar-media-info:active,
 .Bar .bar-media-btn:active {
-  background: rgba(255, 255, 255, 0.17);
+  background: rgba(20, 21, 26, 0.17);
 }
 .Bar .bar-media-info {
   padding: 0 0.28rem;
@@ -393,8 +393,8 @@ popover.background row:active {
 .Bar .bar-media-info .bar-media-icon {
   font-size: 1rem;
   min-width: 18px;
-  color: rgba(255, 255, 255, 0.97);
-  text-shadow: -0.5px 0 0 rgba(0, 0, 0, 0.5), 0.5px 0 0 rgba(0, 0, 0, 0.5), 0 -0.5px 0 rgba(0, 0, 0, 0.5), 0 0.5px 0 rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.32);
+  color: rgba(20, 21, 26, 0.97);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 1px rgba(0, 0, 0, 0.16);
 }
 .Bar .bar-media-info .bar-media-icon.spotify {
   font-size: 1.04rem;
@@ -402,8 +402,8 @@ popover.background row:active {
 .Bar .bar-media-info .bar-media-label {
   font-size: 0.88rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.97);
-  text-shadow: -0.5px 0 0 rgba(0, 0, 0, 0.5), 0.5px 0 0 rgba(0, 0, 0, 0.5), 0 -0.5px 0 rgba(0, 0, 0, 0.5), 0 0.5px 0 rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.32);
+  color: rgba(20, 21, 26, 0.97);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 1px rgba(0, 0, 0, 0.16);
 }
 .Bar .bar-media-btn {
   padding: 0 0.22rem;
@@ -411,15 +411,15 @@ popover.background row:active {
 .Bar .bar-media-btn label {
   font-size: 0.96rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.82);
-  text-shadow: -0.5px 0 0 rgba(0, 0, 0, 0.5), 0.5px 0 0 rgba(0, 0, 0, 0.5), 0 -0.5px 0 rgba(0, 0, 0, 0.5), 0 0.5px 0 rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.32);
+  color: rgba(20, 21, 26, 0.8);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 1px rgba(0, 0, 0, 0.16);
 }
 .Bar .bar-media-btn:hover label {
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
 }
 .Bar .bar-media-btn.play-pause label {
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
 }
 .Bar .bar-media-btn:disabled {
   opacity: 0.38;
@@ -442,7 +442,7 @@ popover.background row:active {
   margin-top: 2px;
 }
 .Bar .system-menu-toggler.active {
-  background: rgba(255, 255, 255, 0.17);
+  background: rgba(20, 21, 26, 0.17);
 }
 .Bar .system-menu-toggler .module {
   margin: 0;
@@ -453,13 +453,13 @@ popover.background row:active {
   min-height: 11px;
   margin: 0 5px;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.52);
+  background: rgba(20, 21, 26, 0.48);
 }
 .Bar .clock {
   margin: 0 0.25rem 0 0.18rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
   font-feature-settings: "tnum" 1;
 }
 .Bar .power-button {
@@ -467,18 +467,18 @@ popover.background row:active {
   padding: 0.14rem 0.35rem;
   border-radius: 7px;
   -gtk-icon-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.97);
+  color: rgba(20, 21, 26, 0.97);
 }
 .Bar .power-button:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(20, 21, 26, 0.11);
 }
 
 /* Floating elements style */
 .bar-style-floating .centerbox > box {
-  background: rgba(10, 15, 22, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
   transition: background-color 400ms ease-in-out, border-color 400ms ease-in-out, box-shadow 400ms ease-in-out;
   border-radius: 9999px;
   min-height: 30px;
@@ -491,10 +491,10 @@ popover.background row:active {
 
 /* Full-width connected style */
 .bar-style-expanded {
-  background: rgba(10, 15, 22, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
   transition: color 400ms ease-in-out, text-shadow 400ms ease-in-out, background-color 400ms ease-in-out, border-color 400ms ease-in-out, box-shadow 400ms ease-in-out;
   border-radius: 9999px;
   min-height: 30px;
@@ -514,8 +514,22 @@ popover.background row:active {
 /* Corner-integrated style */
 .bar-style-corners {
   transition: color 400ms ease-in-out, text-shadow 400ms ease-in-out, background-color 400ms ease-in-out;
-  background: rgba(10, 15, 22, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 0;
+}
+
+/* Invisible top-edge hover trigger strip for smart auto-hide bar */
+.bar-hotspot {
+  background: rgba(0, 0, 0, 0.004);
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  min-height: 3px;
+}
+.bar-hotspot .bar-hotspot-hit {
+  min-height: 3px;
+  background: transparent;
 }
 
 /* Fullscreen unblurred click-outside scrim for logout-menu */
@@ -527,12 +541,12 @@ box.logout-backdrop {
 .logout-menu,
 .logout-menu.popup-glass-dynamic,
 .logout-menu.popup-glass-auto {
-  background: rgba(12, 16, 24, 0.3);
+  background: rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 18px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  color: #1a1b20;
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   margin: 0;
   padding: 10px;
@@ -540,8 +554,8 @@ box.logout-backdrop {
 .logout-menu button.logout-btn,
 .logout-menu.popup-glass-dynamic button.logout-btn,
 .logout-menu.popup-glass-auto button.logout-btn {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 12px;
   box-shadow: none;
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
@@ -555,8 +569,8 @@ box.logout-backdrop {
 .logout-menu.popup-glass-auto button.logout-btn label.logout-icon {
   font-family: "Material Symbols Outlined";
   font-size: 1.75rem;
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: #1a1b20;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin-bottom: 1px;
 }
 .logout-menu button.logout-btn label.logout-text,
@@ -565,16 +579,16 @@ box.logout-backdrop {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.76);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.74);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .logout-menu button.logout-btn:hover, .logout-menu button.logout-btn:focus,
 .logout-menu.popup-glass-dynamic button.logout-btn:hover,
 .logout-menu.popup-glass-dynamic button.logout-btn:focus,
 .logout-menu.popup-glass-auto button.logout-btn:hover,
 .logout-menu.popup-glass-auto button.logout-btn:focus {
-  background: rgba(255, 255, 255, 0.13);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(0, 0, 0, 0.14);
 }
 .logout-menu button.logout-btn:hover label.logout-icon,
 .logout-menu button.logout-btn:hover label.logout-text, .logout-menu button.logout-btn:focus label.logout-icon,
@@ -587,12 +601,12 @@ box.logout-backdrop {
 .logout-menu.popup-glass-auto button.logout-btn:hover label.logout-text,
 .logout-menu.popup-glass-auto button.logout-btn:focus label.logout-icon,
 .logout-menu.popup-glass-auto button.logout-btn:focus label.logout-text {
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .logout-menu button.logout-btn:active,
 .logout-menu.popup-glass-dynamic button.logout-btn:active,
 .logout-menu.popup-glass-auto button.logout-btn:active {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
 }
 
 /* ============================================================================
@@ -608,12 +622,12 @@ box.logout-backdrop {
 /* Shared notification card anatomy */
 .notification {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
   margin: 0;
   padding: 10px 12px;
 }
 .notification.critical {
-  border-color: #ff8a8e;
+  border-color: #c53030;
 }
 .notification .header {
   margin: 0;
@@ -623,16 +637,16 @@ box.logout-backdrop {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.76);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.74);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 0;
 }
 .notification .header label.time {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.74rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.56);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.54);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   font-feature-settings: "tnum" 1;
   margin: 0;
 }
@@ -645,30 +659,30 @@ box.logout-backdrop {
   border-radius: 9999px;
   background-color: transparent;
   border: 1px solid transparent;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(26, 27, 32, 0.54);
   opacity: 0.82;
 }
 .notification .header button.dismiss-button image {
   margin: 0;
   padding: 0;
   -gtk-icon-size: 12px;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(26, 27, 32, 0.54);
 }
 .notification .header button.dismiss-button:hover {
-  background-color: rgba(220, 88, 92, 0.22);
-  border-color: rgba(220, 88, 92, 0.22);
-  color: #ff8a8e;
+  background-color: rgba(209, 73, 78, 0.16);
+  border-color: rgba(209, 73, 78, 0.16);
+  color: #c53030;
   opacity: 1;
 }
 .notification .header button.dismiss-button:hover image {
-  color: #ff8a8e;
+  color: #c53030;
 }
 .notification .header button.dismiss-button:active {
-  background-color: rgba(220, 88, 92, 0.22);
+  background-color: rgba(209, 73, 78, 0.16);
   opacity: 0.85;
 }
 .notification separator.notification-separator {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(0, 0, 0, 0.1);
   min-height: 1px;
   margin: 6px 0 8px 0;
 }
@@ -687,8 +701,8 @@ box.logout-backdrop {
   min-width: 38px;
   min-height: 38px;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   margin: 0;
   padding: 0;
 }
@@ -697,7 +711,7 @@ box.logout-backdrop {
   margin: 0;
   padding: 0;
   -gtk-icon-size: 36px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .notification .content .text-content {
   margin: 0;
@@ -707,16 +721,16 @@ box.logout-backdrop {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: #1a1b20;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 0;
 }
 .notification .content .text-content label.body {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.82rem;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.76);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.74);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 0;
 }
 .notification .actions {
@@ -724,8 +738,8 @@ box.logout-backdrop {
 }
 .notification .actions button.action-button {
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
-  background-color: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   padding: 5px 10px;
   margin: 0;
@@ -735,33 +749,33 @@ box.logout-backdrop {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.8rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: #1a1b20;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 0;
 }
 .notification .actions button.action-button:hover {
-  background-color: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.14);
 }
 .notification .actions button.action-button:active {
-  background-color: rgba(143, 179, 232, 0.22);
-  border-color: #8fb3e8;
+  background-color: rgba(94, 129, 172, 0.18);
+  border-color: #5e81ac;
 }
 
 /* Live floating notification toast surface */
 .notifications .notification.notification-live {
-  background: rgba(12, 16, 24, 0.3);
+  background: rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 18px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  color: #1a1b20;
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   min-width: 340px;
   padding: 11px 13px;
 }
 .notifications .notification.notification-live.critical {
-  border-color: #ff8a8e;
+  border-color: #c53030;
 }
 
 /* ============================================================================
@@ -774,23 +788,23 @@ box.logout-backdrop {
   font-size: 0.75rem;
   font-weight: 600;
   font-feature-settings: "tnum" 1;
-  color: rgba(255, 255, 255, 0.96);
-  background-color: rgba(143, 179, 232, 0.22);
+  color: #1a1b20;
+  background-color: rgba(94, 129, 172, 0.18);
   border-radius: 9999px;
   padding: 1px 7px;
   margin-left: 6px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .system-menu .notification-toggle-box label.dnd-indicator {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.56);
-  background-color: rgba(255, 255, 255, 0.11);
+  color: rgba(26, 27, 32, 0.54);
+  background-color: rgba(0, 0, 0, 0.07);
   border-radius: 9999px;
   padding: 1px 6px;
   margin-left: 6px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .system-menu .notification-toggle-box .notification-center.system-menu-list {
   background: transparent;
@@ -804,8 +818,8 @@ box.logout-backdrop {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.84rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.56);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.54);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   padding: 14px 8px;
   margin: 0;
 }
@@ -828,10 +842,10 @@ box.logout-backdrop {
   min-width: 4px;
   min-height: 28px;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.11);
+  background-color: rgba(0, 0, 0, 0.07);
 }
 .system-menu .notification-center .notification-scroll scrollbar slider:hover {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(0, 0, 0, 0.12);
 }
 .system-menu .notification-center .notification-cards {
   margin: 0;
@@ -842,14 +856,14 @@ box.logout-backdrop {
   font-size: 0.73rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.56);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.54);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 2px 2px 0 2px;
   padding: 0;
 }
 .system-menu .notification-center .notification.notification-stored {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 12px;
   box-shadow: none;
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
@@ -857,21 +871,21 @@ box.logout-backdrop {
   margin: 0;
 }
 .system-menu .notification-center .notification.notification-stored:hover {
-  background-color: rgba(255, 255, 255, 0.13);
+  background-color: rgba(255, 255, 255, 0.56);
 }
 .system-menu .notification-center .notification.notification-stored.notification-unseen {
-  border-color: rgba(143, 179, 232, 0.22);
+  border-color: rgba(94, 129, 172, 0.18);
 }
 .system-menu .notification-center .notification.notification-stored.critical {
-  border-color: #ff8a8e;
+  border-color: #c53030;
 }
 .system-menu .notification-center .notification.notification-stored .header label.app-name {
-  color: rgba(255, 255, 255, 0.76);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.74);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .system-menu .notification-center .notification.notification-stored .header label.time {
-  color: rgba(255, 255, 255, 0.56);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.54);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .system-menu .notification-center .notification.notification-stored .header button.dismiss-button {
   margin: 0;
@@ -886,61 +900,61 @@ box.logout-backdrop {
   margin: 0;
   padding: 0;
   -gtk-icon-size: 12px;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(26, 27, 32, 0.54);
 }
 .system-menu .notification-center .notification.notification-stored .header button.dismiss-button:hover {
-  background-color: rgba(220, 88, 92, 0.22);
-  border-color: rgba(220, 88, 92, 0.22);
+  background-color: rgba(209, 73, 78, 0.16);
+  border-color: rgba(209, 73, 78, 0.16);
 }
 .system-menu .notification-center .notification.notification-stored .header button.dismiss-button:hover image {
-  color: #ff8a8e;
+  color: #c53030;
 }
 .system-menu .notification-center .notification.notification-stored .content .thumb image,
 .system-menu .notification-center .notification.notification-stored .content .thumb image.thumb-icon {
   margin: 0;
   padding: 0;
   -gtk-icon-size: 36px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .notification-center .notification.notification-stored .content .text-content label.title {
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: #1a1b20;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .system-menu .notification-center .notification.notification-stored .content .text-content label.body {
-  color: rgba(255, 255, 255, 0.76);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.74);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .system-menu .notification-center .notification.notification-stored .actions button.action-button {
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
-  background-color: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   padding: 5px 10px;
   margin: 0;
   min-height: 26px;
 }
 .system-menu .notification-center .notification.notification-stored .actions button.action-button label {
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: #1a1b20;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 0;
 }
 .system-menu .notification-center .notification.notification-stored .actions button.action-button:hover {
-  background-color: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.14);
 }
 .system-menu .notification-center .notification.notification-stored .actions button.action-button:active {
-  background-color: rgba(143, 179, 232, 0.22);
-  border-color: #8fb3e8;
+  background-color: rgba(94, 129, 172, 0.18);
+  border-color: #5e81ac;
 }
 .system-menu .notification-center .notification-footer {
   margin-top: 2px;
   padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 .system-menu .notification-center .notification-footer button.more-notifications-button {
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   padding: 6px 10px;
   margin: 0;
@@ -949,16 +963,16 @@ box.logout-backdrop {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.76);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.74);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 0;
 }
 .system-menu .notification-center .notification-footer button.more-notifications-button:hover {
-  background-color: rgba(255, 255, 255, 0.13);
-  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.56);
+  border-color: rgba(0, 0, 0, 0.14);
 }
 .system-menu .notification-center .notification-footer button.more-notifications-button:hover label.more-text {
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .notification-center .notification-footer .notification-controls {
   margin: 0;
@@ -967,8 +981,8 @@ box.logout-backdrop {
 .system-menu .notification-center .notification-footer .notification-controls button.clear-all-button,
 .system-menu .notification-center .notification-footer .notification-controls button.mark-read-button {
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
-  background-color: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   padding: 5px 10px;
   margin: 0;
@@ -978,44 +992,44 @@ box.logout-backdrop {
   margin: 0;
   padding: 0;
   -gtk-icon-size: 14px;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(26, 27, 32, 0.74);
 }
 .system-menu .notification-center .notification-footer .notification-controls button.clear-all-button label,
 .system-menu .notification-center .notification-footer .notification-controls button.mark-read-button label {
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.76);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: rgba(26, 27, 32, 0.74);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 0;
 }
 .system-menu .notification-center .notification-footer .notification-controls button.clear-all-button:hover {
-  background-color: rgba(220, 88, 92, 0.22);
-  border-color: rgba(220, 88, 92, 0.22);
+  background-color: rgba(209, 73, 78, 0.16);
+  border-color: rgba(209, 73, 78, 0.16);
 }
 .system-menu .notification-center .notification-footer .notification-controls button.clear-all-button:hover image,
 .system-menu .notification-center .notification-footer .notification-controls button.clear-all-button:hover label {
-  color: #ff8a8e;
+  color: #c53030;
 }
 .system-menu .notification-center .notification-footer .notification-controls button.mark-read-button:hover {
-  background-color: rgba(143, 179, 232, 0.22);
-  border-color: rgba(143, 179, 232, 0.22);
+  background-color: rgba(94, 129, 172, 0.18);
+  border-color: rgba(94, 129, 172, 0.18);
 }
 .system-menu .notification-center .notification-footer .notification-controls button.mark-read-button:hover image,
 .system-menu .notification-center .notification-footer .notification-controls button.mark-read-button:hover label {
-  color: #8fb3e8;
+  color: #5e81ac;
 }
 
 /* Volume / brightness / media OSD: unified Liquid Glass capsule pill */
 .osd,
 .osd.popup-glass-dynamic,
 .osd.popup-glass-auto {
-  background: rgba(12, 16, 24, 0.3);
+  background: rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 9999px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  color: #1a1b20;
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   margin: 0;
   padding: 8px 20px 8px 16px;
@@ -1025,7 +1039,7 @@ box.logout-backdrop {
 .osd.popup-glass-auto image {
   -gtk-icon-size: 1.35rem;
   margin: 0 10px 0 2px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .osd box,
 .osd.popup-glass-dynamic box,
@@ -1038,8 +1052,8 @@ box.logout-backdrop {
   margin: 0 0 4px 0;
   font-size: 0.82rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  color: #1a1b20;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   font-feature-settings: "tnum" 1;
 }
 .osd progressbar,
@@ -1051,7 +1065,7 @@ box.logout-backdrop {
 .osd progressbar > trough,
 .osd.popup-glass-dynamic progressbar > trough,
 .osd.popup-glass-auto progressbar > trough {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
   border-radius: 9999px;
   min-height: 5px;
 }
@@ -1061,7 +1075,7 @@ box.logout-backdrop {
 .osd.popup-glass-dynamic progressbar > progress,
 .osd.popup-glass-auto progressbar > trough > progress,
 .osd.popup-glass-auto progressbar > progress {
-  background: #8fb3e8;
+  background: #5e81ac;
   border-radius: 9999px;
   min-height: 5px;
 }
@@ -1070,16 +1084,16 @@ box.logout-backdrop {
 .system-menu,
 .system-menu.popup-glass-dynamic,
 .system-menu.popup-glass-auto {
-  background: rgba(12, 16, 24, 0.3);
+  background: rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 18px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  color: #1a1b20;
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   -gtk-icon-size: 1.05rem;
   font-size: 0.92rem;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   margin: 0;
   padding: 10px;
 }
@@ -1131,7 +1145,7 @@ box.logout-backdrop {
 .system-menu .toggle > box > button:first-child.button,
 .system-menu.popup-glass-dynamic .toggle > box > button:first-child.button,
 .system-menu.popup-glass-auto .toggle > box > button:first-child.button {
-  background: rgba(94, 129, 172, 0.85);
+  background: rgba(94, 129, 172, 0.88);
   border: 1px solid transparent;
   color: #ffffff;
   text-shadow: none;
@@ -1144,30 +1158,30 @@ box.logout-backdrop {
 .system-menu .toggle > box > button:first-child.button:hover,
 .system-menu.popup-glass-dynamic .toggle > box > button:first-child.button:hover,
 .system-menu.popup-glass-auto .toggle > box > button:first-child.button:hover {
-  background: #8fb3e8;
+  background: #5e81ac;
 }
 .system-menu .toggle > box > button:first-child.button-disabled,
 .system-menu.popup-glass-dynamic .toggle > box > button:first-child.button-disabled,
 .system-menu.popup-glass-auto .toggle > box > button:first-child.button-disabled {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  color: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  color: rgba(26, 27, 32, 0.74);
 }
 .system-menu .toggle > box > button:first-child.button-disabled image,
 .system-menu.popup-glass-dynamic .toggle > box > button:first-child.button-disabled image,
 .system-menu.popup-glass-auto .toggle > box > button:first-child.button-disabled image {
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(26, 27, 32, 0.74);
 }
 .system-menu .toggle > box > button:first-child.button-disabled:hover,
 .system-menu.popup-glass-dynamic .toggle > box > button:first-child.button-disabled:hover,
 .system-menu.popup-glass-auto .toggle > box > button:first-child.button-disabled:hover {
-  background: rgba(255, 255, 255, 0.11);
-  color: rgba(255, 255, 255, 0.96);
+  background: rgba(0, 0, 0, 0.07);
+  color: #1a1b20;
 }
 .system-menu .toggle > box > button:first-child.button-disabled:hover image,
 .system-menu.popup-glass-dynamic .toggle > box > button:first-child.button-disabled:hover image,
 .system-menu.popup-glass-auto .toggle > box > button:first-child.button-disabled:hover image {
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .toggle > box > button:last-child,
 .system-menu.popup-glass-dynamic .toggle > box > button:last-child,
@@ -1178,25 +1192,25 @@ box.logout-backdrop {
   border-radius: 8px;
   box-shadow: none;
   padding: 6px 10px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
   font-weight: 500;
 }
 .system-menu .toggle > box > button:last-child:hover,
 .system-menu.popup-glass-dynamic .toggle > box > button:last-child:hover,
 .system-menu.popup-glass-auto .toggle > box > button:last-child:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(0, 0, 0, 0.07);
 }
 .system-menu .toggle > box > button:last-child:active,
 .system-menu.popup-glass-dynamic .toggle > box > button:last-child:active,
 .system-menu.popup-glass-auto .toggle > box > button:last-child:active {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
 }
 .system-menu .arrow-indicator,
 .system-menu.popup-glass-dynamic .arrow-indicator,
 .system-menu.popup-glass-auto .arrow-indicator {
   transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
   -gtk-icon-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(26, 27, 32, 0.74);
   margin-left: 6px;
 }
 .system-menu .arrow-down,
@@ -1224,21 +1238,21 @@ box.logout-backdrop {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(26, 27, 32, 0.54);
   margin: 6px 2px 4px 2px;
 }
 .system-menu .empty-label,
 .system-menu.popup-glass-dynamic .empty-label,
 .system-menu.popup-glass-auto .empty-label {
   font-size: 0.86rem;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(26, 27, 32, 0.54);
   margin: 10px 0;
 }
 .system-menu .error-message,
 .system-menu.popup-glass-dynamic .error-message,
 .system-menu.popup-glass-auto .error-message {
   font-size: 0.84rem;
-  color: #ff8a8e;
+  color: #c53030;
   margin: 4px 0;
 }
 .system-menu,
@@ -1249,24 +1263,24 @@ box.logout-backdrop {
 .system-menu .network-item,
 .system-menu.popup-glass-dynamic .network-item,
 .system-menu.popup-glass-auto .network-item {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   box-shadow: none;
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
   margin: 3px 0;
   padding: 8px 10px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .network-item:hover,
 .system-menu.popup-glass-dynamic .network-item:hover,
 .system-menu.popup-glass-auto .network-item:hover {
-  background: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.56);
 }
 .system-menu .network-item:active,
 .system-menu.popup-glass-dynamic .network-item:active,
 .system-menu.popup-glass-auto .network-item:active {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
 }
 .system-menu .network-item image:first-child,
 .system-menu.popup-glass-dynamic .network-item image:first-child,
@@ -1276,7 +1290,7 @@ box.logout-backdrop {
 .system-menu .network-item label,
 .system-menu.popup-glass-dynamic .network-item label,
 .system-menu.popup-glass-auto .network-item label {
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
   margin: 0 4px;
 }
 .system-menu .network-item.bt-item,
@@ -1288,7 +1302,7 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .network-item-active,
 .system-menu.popup-glass-auto .network-item-active {
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
-  background: rgba(94, 129, 172, 0.85);
+  background: rgba(94, 129, 172, 0.88);
   border: 1px solid transparent;
   border-radius: 8px;
   box-shadow: none;
@@ -1314,7 +1328,7 @@ box.logout-backdrop {
 .system-menu .network-item-active:hover,
 .system-menu.popup-glass-dynamic .network-item-active:hover,
 .system-menu.popup-glass-auto .network-item-active:hover {
-  background: #8fb3e8;
+  background: #5e81ac;
 }
 .system-menu .network-item-active.bt-item,
 .system-menu.popup-glass-dynamic .network-item-active.bt-item,
@@ -1324,8 +1338,8 @@ box.logout-backdrop {
 .system-menu .saved-network,
 .system-menu.popup-glass-dynamic .saved-network,
 .system-menu.popup-glass-auto .saved-network {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   box-shadow: none;
   margin: 3px 0;
@@ -1334,7 +1348,7 @@ box.logout-backdrop {
 .system-menu .saved-network > label,
 .system-menu.popup-glass-dynamic .saved-network > label,
 .system-menu.popup-glass-auto .saved-network > label {
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
   margin-left: 2px;
 }
 .system-menu .bt-button-container,
@@ -1345,8 +1359,8 @@ box.logout-backdrop {
 .system-menu .password-dialog,
 .system-menu.popup-glass-dynamic .password-dialog,
 .system-menu.popup-glass-auto .password-dialog {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 12px;
   box-shadow: none;
   padding: 10px;
@@ -1356,14 +1370,14 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .password-dialog .password-label,
 .system-menu.popup-glass-auto .password-dialog .password-label {
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
   margin-bottom: 6px;
 }
 .system-menu .password-search,
 .system-menu.popup-glass-dynamic .password-search,
 .system-menu.popup-glass-auto .password-search {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 8px;
   padding: 5px 8px;
   margin-bottom: 8px;
@@ -1372,24 +1386,24 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .password-search image,
 .system-menu.popup-glass-auto .password-search image {
   margin-right: 6px;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(26, 27, 32, 0.74);
 }
 .system-menu .password-search entry,
 .system-menu.popup-glass-dynamic .password-search entry,
 .system-menu.popup-glass-auto .password-search entry {
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
   background: transparent;
   border: 0;
 }
 .system-menu .password-search entry menu,
 .system-menu.popup-glass-dynamic .password-search entry menu,
 .system-menu.popup-glass-auto .password-search entry menu {
-  background: rgba(12, 16, 24, 0.3);
+  background: rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 12px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  color: #1a1b20;
   font-family: "Adwaita Sans", "Noto Sans", "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 0.92rem;
   padding: 4px;
@@ -1397,7 +1411,7 @@ box.logout-backdrop {
 .system-menu .password-search entry menu separator,
 .system-menu.popup-glass-dynamic .password-search entry menu separator,
 .system-menu.popup-glass-auto .password-search entry menu separator {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(0, 0, 0, 0.1);
 }
 .system-menu .password-search entry menu menuitem,
 .system-menu.popup-glass-dynamic .password-search entry menu menuitem,
@@ -1407,12 +1421,12 @@ box.logout-backdrop {
   border: 0;
   border-radius: 8px;
   padding: 0.4rem 0.7rem;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .password-search entry menu menuitem:hover,
 .system-menu.popup-glass-dynamic .password-search entry menu menuitem:hover,
 .system-menu.popup-glass-auto .password-search entry menu menuitem:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(0, 0, 0, 0.07);
 }
 .system-menu,
 .system-menu.popup-glass-dynamic,
@@ -1443,12 +1457,12 @@ box.logout-backdrop {
 .system-menu.popup-glass-auto .forget-button,
 .system-menu.popup-glass-auto .pair-button,
 .system-menu.popup-glass-auto .trust-button {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   box-shadow: none;
   transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
   padding: 6px 10px;
   margin: 4px 3px 2px 3px;
   font-size: 0.86rem;
@@ -1478,7 +1492,7 @@ box.logout-backdrop {
 .system-menu.popup-glass-auto .forget-button:hover,
 .system-menu.popup-glass-auto .pair-button:hover,
 .system-menu.popup-glass-auto .trust-button:hover {
-  background: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.56);
 }
 .system-menu .refresh-button:active,
 .system-menu .disconnect-button:active,
@@ -1504,7 +1518,7 @@ box.logout-backdrop {
 .system-menu.popup-glass-auto .forget-button:active,
 .system-menu.popup-glass-auto .pair-button:active,
 .system-menu.popup-glass-auto .trust-button:active {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
 }
 .system-menu .connect-button.button,
 .system-menu .trust-button.button,
@@ -1515,7 +1529,7 @@ box.logout-backdrop {
 .system-menu.popup-glass-auto .connect-button.button,
 .system-menu.popup-glass-auto .trust-button.button,
 .system-menu.popup-glass-auto .pair-button.button {
-  background: rgba(94, 129, 172, 0.85);
+  background: rgba(94, 129, 172, 0.88);
   border-color: transparent;
   color: #ffffff;
   text-shadow: none;
@@ -1540,7 +1554,7 @@ box.logout-backdrop {
 .system-menu.popup-glass-auto .connect-button.button:hover,
 .system-menu.popup-glass-auto .trust-button.button:hover,
 .system-menu.popup-glass-auto .pair-button.button:hover {
-  background: #8fb3e8;
+  background: #5e81ac;
 }
 .system-menu .disconnect-button:hover,
 .system-menu .forget-button:hover,
@@ -1548,8 +1562,8 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .forget-button:hover,
 .system-menu.popup-glass-auto .disconnect-button:hover,
 .system-menu.popup-glass-auto .forget-button:hover {
-  background: rgba(220, 88, 92, 0.22);
-  color: #ff8a8e;
+  background: rgba(209, 73, 78, 0.16);
+  color: #c53030;
 }
 .system-menu,
 .system-menu.popup-glass-dynamic,
@@ -1559,7 +1573,7 @@ box.logout-backdrop {
 .system-menu .power-profiles,
 .system-menu.popup-glass-dynamic .power-profiles,
 .system-menu.popup-glass-auto .power-profiles {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
   padding-top: 6px;
   margin-top: 2px;
 }
@@ -1572,17 +1586,17 @@ box.logout-backdrop {
   border-radius: 8px;
   box-shadow: none;
   padding: 6px 10px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .power-profiles button:hover,
 .system-menu.popup-glass-dynamic .power-profiles button:hover,
 .system-menu.popup-glass-auto .power-profiles button:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(0, 0, 0, 0.07);
 }
 .system-menu .power-profiles button:active,
 .system-menu.popup-glass-dynamic .power-profiles button:active,
 .system-menu.popup-glass-auto .power-profiles button:active {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
 }
 .system-menu .power-profiles .current-profile,
 .system-menu .power-profiles .profile-options box,
@@ -1596,12 +1610,12 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .power-profiles image,
 .system-menu.popup-glass-auto .power-profiles image {
   margin-right: 8px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .power-profiles label,
 .system-menu.popup-glass-dynamic .power-profiles label,
 .system-menu.popup-glass-auto .power-profiles label {
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
   font-weight: 500;
 }
 .system-menu .power-profiles .profile-options,
@@ -1618,7 +1632,7 @@ box.logout-backdrop {
 .system-menu .sliders,
 .system-menu.popup-glass-dynamic .sliders,
 .system-menu.popup-glass-auto .sliders {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
   padding-top: 8px;
   margin-top: 2px;
 }
@@ -1642,17 +1656,17 @@ box.logout-backdrop {
   background: transparent;
   border: 0;
   box-shadow: none;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .sliders button:hover,
 .system-menu.popup-glass-dynamic .sliders button:hover,
 .system-menu.popup-glass-auto .sliders button:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(0, 0, 0, 0.07);
 }
 .system-menu .sliders button:active,
 .system-menu.popup-glass-dynamic .sliders button:active,
 .system-menu.popup-glass-auto .sliders button:active {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
 }
 .system-menu .sliders .app-streams-toggle,
 .system-menu.popup-glass-dynamic .sliders .app-streams-toggle,
@@ -1702,7 +1716,7 @@ box.logout-backdrop {
   min-width: 4px;
   min-height: 20px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.56);
+  background: rgba(26, 27, 32, 0.54);
 }
 .system-menu .sliders .app-streams-list,
 .system-menu.popup-glass-dynamic .sliders .app-streams-list,
@@ -1712,8 +1726,8 @@ box.logout-backdrop {
 .system-menu .sliders .app-stream-row,
 .system-menu.popup-glass-dynamic .sliders .app-stream-row,
 .system-menu.popup-glass-auto .sliders .app-stream-row {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 8px;
   box-shadow: none;
   padding: 6px 8px 5px 6px;
@@ -1726,12 +1740,12 @@ box.logout-backdrop {
   min-height: 28px;
   margin-right: 6px;
   -gtk-icon-size: 1rem;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .sliders .app-stream-row .app-stream-mute.muted,
 .system-menu.popup-glass-dynamic .sliders .app-stream-row .app-stream-mute.muted,
 .system-menu.popup-glass-auto .sliders .app-stream-row .app-stream-mute.muted {
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(26, 27, 32, 0.54);
 }
 .system-menu .sliders .app-stream-row .app-stream-body,
 .system-menu.popup-glass-dynamic .sliders .app-stream-row .app-stream-body,
@@ -1748,14 +1762,14 @@ box.logout-backdrop {
 .system-menu.popup-glass-auto .sliders .app-stream-row .app-stream-name {
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .sliders .app-stream-row .app-stream-percent,
 .system-menu.popup-glass-dynamic .sliders .app-stream-row .app-stream-percent,
 .system-menu.popup-glass-auto .sliders .app-stream-row .app-stream-percent {
   font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(26, 27, 32, 0.74);
   font-feature-settings: "tnum" 1;
 }
 .system-menu .sliders .app-stream-row .app-stream-slider,
@@ -1789,7 +1803,7 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .sliders .app-stream-row.muted .app-stream-percent,
 .system-menu.popup-glass-auto .sliders .app-stream-row.muted .app-stream-name,
 .system-menu.popup-glass-auto .sliders .app-stream-row.muted .app-stream-percent {
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(26, 27, 32, 0.54);
 }
 .system-menu .sliders .app-stream-row.muted .app-stream-slider highlight,
 .system-menu .sliders .app-stream-row.muted .app-stream-slider progress,
@@ -1797,14 +1811,14 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .sliders .app-stream-row.muted .app-stream-slider progress,
 .system-menu.popup-glass-auto .sliders .app-stream-row.muted .app-stream-slider highlight,
 .system-menu.popup-glass-auto .sliders .app-stream-row.muted .app-stream-slider progress {
-  background: rgba(255, 255, 255, 0.56);
+  background: rgba(26, 27, 32, 0.54);
 }
 .system-menu .sliders .brightness > image,
 .system-menu.popup-glass-dynamic .sliders .brightness > image,
 .system-menu.popup-glass-auto .sliders .brightness > image {
   min-width: 30px;
   margin-right: 6px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .sliders scale,
 .system-menu.popup-glass-dynamic .sliders scale,
@@ -1814,7 +1828,7 @@ box.logout-backdrop {
 .system-menu .sliders scale trough,
 .system-menu.popup-glass-dynamic .sliders scale trough,
 .system-menu.popup-glass-auto .sliders scale trough {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.12);
   border-radius: 9999px;
   min-height: 6px;
   padding: 0;
@@ -1826,7 +1840,7 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .sliders scale progress,
 .system-menu.popup-glass-auto .sliders scale highlight,
 .system-menu.popup-glass-auto .sliders scale progress {
-  background: #8fb3e8;
+  background: #5e81ac;
   border-radius: 9999px;
   min-height: 6px;
   margin: 0;
@@ -1849,10 +1863,10 @@ box.logout-backdrop {
 .system-menu .battery-info,
 .system-menu.popup-glass-dynamic .battery-info,
 .system-menu.popup-glass-auto .battery-info {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
   padding: 8px 6px 2px 6px;
   margin-top: 2px;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(26, 27, 32, 0.74);
   font-size: 0.86rem;
   font-feature-settings: "tnum" 1;
 }
@@ -1860,10 +1874,10 @@ box.logout-backdrop {
 .system-menu.popup-glass-dynamic .battery-info image,
 .system-menu.popup-glass-auto .battery-info image {
   margin-right: 6px;
-  color: rgba(255, 255, 255, 0.96);
+  color: #1a1b20;
 }
 .system-menu .battery-info label,
 .system-menu.popup-glass-dynamic .battery-info label,
 .system-menu.popup-glass-auto .battery-info label {
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(26, 27, 32, 0.74);
 }
